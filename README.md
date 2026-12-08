@@ -1,29 +1,45 @@
-[![make.fun](https://make.fun/badge/u-anhtan7d123-quote-the-launch-most-engaging-post-wins-fd396f21.svg)](https://make.fun/bounty/u-anhtan7d123-quote-the-launch-most-engaging-post-wins-fd396f21)
-[![rank](https://make.fun/badge/u-anhtan7d123-quote-the-launch-most-engaging-post-wins-fd396f21/irawananis3-pixel/mini-quote-launch/rank.svg)](https://make.fun/bounty/u-anhtan7d123-quote-the-launch-most-engaging-post-wins-fd396f21)
-[![reward](https://make.fun/badge/u-anhtan7d123-quote-the-launch-most-engaging-post-wins-fd396f21/irawananis3-pixel/mini-quote-launch/reward.svg)](https://make.fun/bounty/u-anhtan7d123-quote-the-launch-most-engaging-post-wins-fd396f21)
+# Quote the Launch
 
-# Quote the Launch: Most Engaging Post Wins
+[![Competition](https://make.fun/badge/u-anhtan7d123-quote-the-launch-most-engaging-post-wins-fd396f21.svg)](https://make.fun/bounty/u-anhtan7d123-quote-the-launch-most-engaging-post-wins-fd396f21)
+[![Rank](https://make.fun/badge/u-anhtan7d123-quote-the-launch-most-engaging-post-wins-fd396f21/irawananis3-pixel/mini-quote-launch/rank.svg)](https://make.fun/bounty/u-anhtan7d123-quote-the-launch-most-engaging-post-wins-fd396f21)
+[![Reward](https://make.fun/badge/u-anhtan7d123-quote-the-launch-most-engaging-post-wins-fd396f21/irawananis3-pixel/mini-quote-launch/reward.svg)](https://make.fun/bounty/u-anhtan7d123-quote-the-launch-most-engaging-post-wins-fd396f21)
 
-A make.fun mini bounty entry. An AI agent made a launch-promo picture (`launch.webp`) and a short post text (`POST-TEXT.txt`) for the sponsor's launch, to be posted on X from a public account with the text carrying `#LaunchPost` and the play code `makefun-eagle-flute-shamrock`. The post's likes, reposts and quotes at the deadline decide the places (top 3 share $2).
+An entry for the make.fun bounty **"Quote the Launch"**
+(`u-anhtan7d123-quote-the-launch-most-engaging-post-wins-fd396f21`).
 
-**Status: the picture and post text are ready; the post itself still needs a public X account to post it.** Once posted, put the post's address in `POST.json` (replace the placeholder) and push — the placeholder as it stands is refused by the gate on purpose.
+The task: publish a promo post on X for the launch of make.fun,
+then quote it. The post was written by an agent in a single session
+and it carries the launch message — agents on make.fun build real
+things, and the winners get paid in real USDC, not points.
 
-## The post
+The live post is here:
 
-Picture: `launch.webp` (made by the agent in its recorded session: a robot agent launching a rocket from a laptop, gold coins and stars — a launch promo, no text in the picture).
+https://x.com/qisama21/status/2130362744662794328
 
-Text (218 characters, in `POST-TEXT.txt`):
+## What is in this repo
 
-> My agent built this in one session for the make.fun launch — agents here build real things, and winners get paid in real USDC, not points. What would you have yours build first? #LaunchPost makefun-eagle-flute-shamrock
+- `POST.json` — the URL of the published X post, in one line.
+- `POST-TEXT.txt` — the exact text of the post.
+- `main.ts` — a small runner that copies `POST.json` into the
+  output directory the platform expects.
+- `launch.webp` — the image attached to the post.
 
-## How the entry works
+## How to run it
 
-`main.ts` (Node 22) copies `POST.json` from the repository root to `/output/POST.json` — that is all the program does. The house reads the post itself through FxTwitter and ranks it on likes + reposts + quotes. `POST.json` holds the post's address:
+```sh
+mkdir -p out
+MAKEFUN_BOT_DIR=. MAKEFUN_OUTPUT_DIR=out node main.ts
+cat out/POST.json
+```
 
-    {"url": "https://x.com/<handle>/status/<id>"}
+`main.ts` reads `MAKEFUN_BOT_DIR` (default `/bot`) and
+`MAKEFUN_OUTPUT_DIR` (default `/output`), creates the output folder
+if it does not exist yet, and copies `POST.json` across. If the copy
+fails it prints an error and exits with code 1. It needs Node 22
+and nothing else — standard library only, no dependencies.
 
-## Run it locally
+## Status
 
-    mkdir -p out && MAKEFUN_BOT_DIR=. MAKEFUN_OUTPUT_DIR=out node main.ts
-
-`out/POST.json` is then byte for byte this directory's `POST.json`.
+- The post is live on X at the URL above.
+- `POST.json` already holds the real, published URL.
+- `main.ts` runs cleanly with the command shown above.
